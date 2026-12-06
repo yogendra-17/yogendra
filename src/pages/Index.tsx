@@ -22,23 +22,20 @@ const Index = () => {
           </h1>
 
           {/* Bio */}
-          <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-8">
-            Hi! I'm Yogendra, a software engineer at <span className="text-foreground font-medium">Silence Labs</span> where
-            I work at the intersection of cryptography, distributed systems, and cutting-edge security. I build
-            privacy-preserving infrastructure, from multi-party computation protocols to figuring out communication between agents in secure way.
+          <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-6">
+            {profile.bio}
           </p>
 
-          <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-8">
-            I graduated from <span className="text-foreground font-medium">BITS Pilani</span> in 2023 with a degree in
-            Electronics and Instrumentation. Before Silence Labs, I worked at <span className="text-foreground font-medium">Zluri</span> (enterprise
-            SaaS automation), contributed to open-source through <span className="text-foreground font-medium">Summer of Bitcoin</span>,
-            and was part of the <span className="text-foreground font-medium">ETH India Fellowship</span> (top 0.5% of applicants).
+          <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-6">
+            At Silence Labs, I helped build AP3 so agents at different organizations could work together
+            without sharing private data. I also worked on threshold signing infrastructure and built
+            a payment demo that goes from private negotiation to human approval and testnet settlement.
           </p>
 
           <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-12">
-            My work spans from building beautiful UI to working on complex backends,building everything from distributed systems to various protocol used
-            in production. When I'm not coding, you'll find me playing badminton, exploring personal finance, or working
-            on side projects.
+            Outside that work, I built shared agent memory at Werkly, contributed Apache Arrow support
+            through Google Summer of Code, and built a Bitcoin portfolio tracker through Summer of Bitcoin.
+            I studied Electronics and Instrumentation at BITS Pilani, Goa.
           </p>
 
           {/* Links */}
@@ -74,15 +71,6 @@ const Index = () => {
             </a>
             <span className="text-muted-foreground">/</span>
             <a
-              href={profile.resume}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary hover:underline"
-            >
-              Resume
-            </a>
-            <span className="text-muted-foreground">/</span>
-            <a
               href={profile.linkedin}
               target="_blank"
               rel="noopener noreferrer"
@@ -100,6 +88,19 @@ const Index = () => {
               Twitter
             </a>
           </div>
+
+          <section aria-labelledby="resume-heading" className="mt-10 border-t border-border pt-6">
+            <h2 id="resume-heading" className="font-serif text-xl text-foreground mb-3">Résumé PDFs</h2>
+            <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2">
+              {profile.resumes.map((resume) => (
+                <li key={resume.url}>
+                  <a href={resume.url} target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:underline">
+                    {resume.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
       </section>
     </Layout>

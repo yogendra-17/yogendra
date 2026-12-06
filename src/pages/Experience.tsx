@@ -15,8 +15,7 @@ const Experience = () => {
           Experience & Projects
         </h1>
         <p className="text-muted-foreground max-w-2xl">
-          My journey across distributed systems, cryptography, full-stack development, and AI — building secure,
-          scalable software that spans multiple domains.
+          Work on AI agents, secure backend systems, and open-source developer tools.
         </p>
       </section>
 
@@ -91,7 +90,7 @@ const Experience = () => {
               {/* Show production links if available */}
               {job.productionLinks && job.productionLinks.length > 0 && (
                 <div className="mt-4 space-y-2">
-                  <h4 className="text-sm font-medium text-foreground">Production Applications:</h4>
+                  <h4 className="text-sm font-medium text-foreground">Selected work:</h4>
                   <div className="grid gap-2">
                     {job.productionLinks.map((link, i) => (
                       <a

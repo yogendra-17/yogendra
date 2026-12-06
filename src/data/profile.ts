@@ -5,13 +5,17 @@ export const profile = {
   email: "yogisankhala17@gmail.com",
   phone: "+91 7014759453",
   linkedin: "https://www.linkedin.com/in/yogendra-sankhla-435689164/",
-  resume: "/yogendra/Yogendra.pdf",
+  resume: `${import.meta.env.BASE_URL}resumes/yogendra-sankhla-ai-engineer.pdf`,
+  resumes: [
+    { label: "AI Engineer", url: `${import.meta.env.BASE_URL}resumes/yogendra-sankhla-ai-engineer.pdf` },
+    { label: "Backend Engineer (SDE II)", url: `${import.meta.env.BASE_URL}resumes/yogendra-sankhla-backend-sde-ii.pdf` },
+    { label: "Forward Deployed Engineer", url: `${import.meta.env.BASE_URL}resumes/yogendra-sankhla-forward-deployed-engineer.pdf` },
+    { label: "Security & Cryptography", url: `${import.meta.env.BASE_URL}resumes/yogendra-sankhla-security-cryptography.pdf` },
+  ],
   github: "https://github.com/yogendra-17",
   twitter: "https://x.com/yogendra__17",
   photo: "/yogendra/images/yogendra-photo.jpg",
-  bio: `Software engineer specializing in distributed systems, cryptography, and full-stack development. 
-Building secure, scalable infrastructure across multiple domains — from multi-party computation protocols 
-to AI agent systems and real-time applications.`,
+  bio: "I build AI agents and the backend systems they rely on, with a focus on privacy-preserving collaboration, secure approvals, and distributed infrastructure.",
 };
 
 export const experience = [
@@ -19,19 +23,22 @@ export const experience = [
     company: "Silence Laboratories",
     role: "Software Engineer",
     location: "Singapore · Remote",
-    period: "Dec 2022 - Present · 3 yrs 1 mo",
+    period: "Since Dec 2022",
     highlights: [
-      "Developed software utilizing Secure Multi-Party Computation (MPC) protocols to enhance data privacy and security across distributed systems",
-      "Architected AP3-a privacy-preserving infrastructure enabling autonomous AI agents to securely collaborate on sensitive computations without revealing private data, supporting multi-agent use cases like supply chain optimization (secure dot product), customer screening (private set intersection), and data sharing across competitive industries using Python + Rust, integrating with Google ADK, CrewAI, and LangChain",
-      "Integrated MPC-based permissioning into AI agentic frameworks (Eliza), enabling secure session key management for autonomous agent transactions",
-      "Researched and implemented various integration on Google's AP2 (Agent-to-Agent Payment Protocol) with MPC support for privacy-preserving multi-agent collaboration",
-      "Built MPC + Account Abstraction integration kits for Biconomy, Stackup, and Alchemy SDKs, eliminating single points of failure in smart contract accounts",
-      "Developed Silent Shard MetaMask Snap providing 2FA-style transaction approval with sub-20ms latency, reducing key exposure by 90%",
-      "Contributed to ShardSafe project: distributed key management system using Shamir Secret Sharing for non-custodial recovery",
+      "Co-designed AP3, a privacy-preserving extension to Agent2Agent (A2A). Built the Python SDK and Starlette middleware so agents at different organizations could collaborate without sharing raw inputs.",
+      "Built Google ADK workflows with Gemini and OpenAI, including a private set intersection demo for cross-organization screening.",
+      "Built an end-to-end agent commerce demo: private catalog negotiation, human approval with WebAuthn, and x402 settlement on testnet.",
+      "Implemented authenticated HTTP and WebSocket APIs for distributed key generation and threshold signing. Deployed three-party multiparty computation (MPC) signing on AWS Nitro Enclaves with Terraform and AWS KMS.",
+      "Integrated MPC signing and session-key permissions into the Eliza agent framework. Built account-abstraction integration kits for Biconomy, Stackup, and Alchemy, and worked on the Silent Shard MetaMask Snap.",
     ],
     certificates: [],
     skills: ["TypeScript", "JavaScript", "Rust", "Go", "React", "React Native", "Flask", "Python", "LangChain", "MPC", "A2A", "AP3"],
     productionLinks: [
+      {
+        name: "AP3 Protocol",
+        url: "https://lf-decentralized-trust-labs.github.io/labs/approved/ap3-protocol.html",
+        description: "Open-source A2A extension for privacy-preserving agent collaboration",
+      },
       {
         name: "Silent Shard MetaMask Snap",
         url: "https://snaps.metamask.io/snap/npm/silencelaboratories/silent-shard-snap",
@@ -57,6 +64,25 @@ export const experience = [
         url: "https://www.npmjs.com/package/@silencelaboratories/universal-mpc-auth",
         description: "Universal MPC authentication SDK"
       }
+    ],
+  },
+  {
+    company: "Google Summer of Code · Open Science Labs",
+    role: "Open Source Contributor",
+    location: "Remote",
+    period: "2026",
+    highlights: [
+      "Integrated an Apache Arrow RecordBatch runtime into the Arx compiler backend, using a C ABI boundary for external consumers.",
+      "Added shared-library build support and regression coverage for sliced arrays, null buffers, and schema mapping. Documented the C ABI and Arrow IPC paths.",
+    ],
+    certificates: [],
+    skills: ["Apache Arrow", "C++", "Python", "C ABI", "Arrow IPC"],
+    productionLinks: [
+      {
+        name: "GSoC Final Report",
+        url: "https://gist.github.com/yogendra-17/ff4ae5c7bd8f52f468de3114a5cef849",
+        description: "Merged pull requests, implementation notes, and walkthrough",
+      },
     ],
   },
   {
@@ -192,6 +218,18 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    name: "Werkly",
+    description: "A shared workspace for people and AI agents",
+    period: "Apr 2026 - Oct 2026",
+    tech: ["PostgreSQL", "pgvector", "Oracle Cloud"],
+    highlights: [
+      "Built backend infrastructure for channel-based collaboration and shared agent memory.",
+      "Implemented hybrid retrieval across keywords, vectors, and entity relationships using PostgreSQL and pgvector.",
+      "Provisioned and maintained the backend on Oracle Cloud VMs.",
+    ],
+    track: ["ai-agents", "fullstack"],
+  },
+  {
     name: "Eliza Framework Integration",
     description: "Secure permissioning for AI agentic systems using MPC",
     period: "2024",
@@ -207,16 +245,15 @@ export const projects: Project[] = [
     track: ["ai-agents", "security-crypto"],
   },
   {
-    name: "AP3 Protocol Research",
-    description: "Privacy-preserving multi-agent collaboration protocol",
-    period: "2024",
-    tech: ["MPC", "Multi-Agent Systems", "Privacy Protocols"],
+    name: "AP3 Protocol",
+    description: "An A2A extension for privacy-preserving collaboration between agents",
+    period: "Silence Laboratories",
+    tech: ["Python", "Starlette", "JSON-RPC", "A2A", "MPC"],
     highlights: [
-      "Researched Google's A2A,AP2 protocol end-to-end",
-      "Made additions to support secure multi-agent collaboration using MPC",
-      "Built proposal for AP3(secure multi-agent collabration)",
-      "Featured multiple agents collaborating while preserving data privacy",
+      "Built the Python SDK and Starlette middleware for extension negotiation and enforcement over JSON-RPC.",
+      "Demonstrated private set intersection and secure dot-product use cases without exchanging raw inputs.",
     ],
+    link: "https://lf-decentralized-trust-labs.github.io/labs/approved/ap3-protocol.html",
     image: "/images/projects/ap3.svg",
     track: ["ai-agents", "security-crypto", "distributed-systems"],
   },
@@ -258,7 +295,7 @@ export const projects: Project[] = [
     tech: ["TypeScript", "MPC", "Browser Extensions", "MetaMask Snaps"],
     highlights: [
       "Built 2FA-style transaction approval system using multi-party computation between browser and mobile",
-      "Achieved sub-20ms latency for distributed signature generation while eliminating single points of failure",
+      "Split signing across browser and mobile devices instead of relying on a single device key",
       "Integrated with MetaMask Snaps API for seamless user experience",
       "Published on MetaMask Snaps Directory for public use",
     ],

@@ -1,5 +1,5 @@
 import { Layout } from "@/components/Layout";
-import { projects } from "@/data/profile";
+import { profile, projects } from "@/data/profile";
 import { ArrowRight } from "lucide-react";
 
 const Projects = () => {
@@ -57,6 +57,17 @@ const Projects = () => {
                   </span>
                 ))}
               </div>
+              {project.link && (
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex items-center gap-1 text-sm text-primary hover:underline"
+                >
+                  View project <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                  <span className="sr-only">: {project.name}</span>
+                </a>
+              )}
             </article>
           ))}
         </div>
@@ -66,7 +77,7 @@ const Projects = () => {
         <p className="text-muted-foreground">
           Currently working on more projects.{" "}
           <a
-            href="https://github.com/yogendrasankhla"
+            href={profile.github}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 text-primary hover:underline"
