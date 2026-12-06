@@ -115,6 +115,19 @@ export const experience = [
     ],
   },
   {
+    company: "Zluri",
+    role: "Software Engineer Intern",
+    location: "Singapore · Remote",
+    period: "Jul 2022 - Dec 2022 · 6 mos",
+    highlights: [
+      "Worked as Full Stack Engineer on the Integration Engineering Team building enterprise SaaS automation platform",
+      "Created automated employee onboarding/offboarding workflow feature across multiple third-party applications",
+      "Developed integration connectors and API middleware for seamless app-to-app communication",
+    ],
+    certificates: ["/images/zluri-certificate.jpg"],
+    skills: ["MongoDB", "JavaScript", "Node.js", "Express.js", "React.js"],
+  },
+  {
     company: "ETHIndia Fellowship",
     role: "Ethereum Developer",
     location: "Remote",
@@ -138,19 +151,6 @@ export const experience = [
         description: "Completed DApp challenges: NFT, Staking, Token Vendor, State Channel, DEX"
       }
     ],
-  },
-  {
-    company: "Zluri",
-    role: "Software Engineer Intern",
-    location: "Singapore · Remote",
-    period: "Jul 2022 - Dec 2022 · 6 mos",
-    highlights: [
-      "Worked as Full Stack Engineer on the Integration Engineering Team building enterprise SaaS automation platform",
-      "Created automated employee onboarding/offboarding workflow feature across multiple third-party applications",
-      "Developed integration connectors and API middleware for seamless app-to-app communication",
-    ],
-    certificates: ["/images/zluri-certificate.jpg"],
-    skills: ["MongoDB", "JavaScript", "Node.js", "Express.js", "React.js"],
   },
   {
     company: "Specter Solutions",
