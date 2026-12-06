@@ -34,12 +34,14 @@ const Werkly = ({ project }: { project: Project }) => (
     <header className="bg-[#102c24] p-6 text-white sm:p-9">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-widest text-emerald-200">Featured project · AI systems</p>
+          <p className="text-sm font-semibold uppercase tracking-widest text-emerald-200">Featured project · Creator & end-to-end engineer</p>
           <h2 id="werkly-title" className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">Werkly</h2>
         </div>
         <p className="text-sm font-medium text-emerald-100">{project.period}</p>
       </div>
-      <p className="mt-4 max-w-2xl text-lg leading-relaxed text-emerald-50">{project.description}</p>
+      <p className="mt-4 max-w-3xl text-lg leading-relaxed text-emerald-50">
+        I created Werkly end to end: a workspace where people delegate real work to AI employees, review the exact result before it goes out, and build shared memory as they work.
+      </p>
       <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
         {project.link && (
           <a href={project.link} target="_blank" rel="noopener noreferrer"
@@ -85,28 +87,55 @@ const Werkly = ({ project }: { project: Project }) => (
         </ol>
       </section>
 
-      <div className="grid gap-7 border-t border-border pt-6 md:grid-cols-2">
-        <section>
-          <h3 className="text-xl font-semibold tracking-tight">What I built</h3>
-          <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed">
-            <li>Built backend support for channel-based collaboration between teammates and AI agents.</li>
-            <li>Implemented the retrieval layer for shared memory, combining exact text, vector similarity, and entity-linked context.</li>
-            <li>Provisioned and maintained the backend deployment on Oracle Cloud VMs.</li>
-          </ul>
-        </section>
-        <section>
-          <h3 className="text-xl font-semibold tracking-tight">Stack and design choices</h3>
-          <dl className="mt-3 divide-y divide-border">
-            <div className="pb-2"><dt className="font-semibold">PostgreSQL</dt><dd className="text-muted-foreground">Kept application data and retrieval close together instead of making search a separate database dependency.</dd></div>
-            <div className="py-2"><dt className="font-semibold">pgvector + full-text search</dt><dd className="text-muted-foreground">Looked for both similar meaning and exact strings, so neither search method had to handle every query on its own.</dd></div>
-            <div className="pt-2"><dt className="font-semibold">Oracle Cloud</dt><dd className="text-muted-foreground">Hosted the backend on VMs I provisioned and maintained.</dd></div>
-          </dl>
-          <div className="mt-4 text-sm">
-            <ExternalLink href="https://github.com/pgvector/pgvector#hybrid-search">pgvector hybrid-search docs</ExternalLink>
-          </div>
-        </section>
-      </div>
-    </div>
+      <section aria-labelledby="werkly-architecture" className="border-t border-border pt-6">
+        <h3 id="werkly-architecture" className="text-2xl font-semibold tracking-tight">What I built, from UI to infrastructure</h3>
+        <div className="mt-4 grid gap-x-8 gap-y-6 md:grid-cols-2">
+          <section>
+            <h4 className="text-lg font-semibold">Workspace and agent lifecycle</h4>
+            <p className="mt-2 text-muted-foreground">
+              Built the Next.js and React workspace: channels, DMs, employee hiring, the task board, approvals, and the memory map. A chat request becomes a task brief; the employee’s configured skills and permissions are separate from any one execution.
+            </p>
+          </section>
+          <section>
+            <h4 className="text-lg font-semibold">Durable agent execution</h4>
+            <p className="mt-2 text-muted-foreground">
+              Built a FastAPI and Python platform with LangGraph agent runs and PostgreSQL checkpoints. An outbox and dispatcher hand runs to Celery workers over Redis. A run can pause for a clarification or approval and resume from saved state rather than restarting the task.
+            </p>
+          </section>
+          <section>
+            <h4 className="text-lg font-semibold">Approval and tenant boundaries</h4>
+            <p className="mt-2 text-muted-foreground">
+              Put permission checks at the action boundary, not in the prompt. Reviewers see the exact action to approve, and execution records a receipt and audit event. PostgreSQL row-level security keeps workspace data separate.
+            </p>
+          </section>
+          <section>
+            <h4 className="text-lg font-semibold">Shared memory and retrieval</h4>
+            <p className="mt-2 text-muted-foreground">
+              Built reviewed memory with entities and relationships in PostgreSQL. Retrieval combines text, optional pgvector similarity, entity matches, and recency, then reranks and follows related facts within the requester’s access. The React Flow map lets people inspect those connections.
+            </p>
+          </section>
+          <section>
+            <h4 className="text-lg font-semibold">Apps, automations, and voice</h4>
+            <p className="mt-2 text-muted-foreground">
+              Built app and skill infrastructure, plus schedules, message triggers, and webhooks. Implemented hosted app records and a React app kit, and added a LiveKit voice path. Actions from automations and apps go through the same policy and approval boundaries.
+            </p>
+          </section>
+          <section>
+            <h4 className="text-lg font-semibold">Model SDKs, evaluation, and deployment</h4>
+            <p className="mt-2 text-muted-foreground">
+              Built a model gateway around the OpenAI and Anthropic SDKs, with an OpenRouter adapter. Used scripted model responses and pytest to test workflow behavior and policy invariants; Langfuse records evaluation runs. Used Docker Compose for integration tests and managed backend VMs on Oracle Cloud.
+            </p>
+          </section>
+        </div>
+      </section>
+
+      <section className="rounded-xl border border-border bg-background p-5">
+        <h3 className="text-xl font-semibold tracking-tight">One design tradeoff: search beyond the latest messages</h3>
+        <p className="mt-2 leading-relaxed text-muted-foreground">
+          A flat list sorted by recency missed older facts. I kept the entity graph in PostgreSQL instead of adding a second database. In a synthetic 400-item evaluation without vector search, adding graph neighbours to rank fusion improved two-hop recall@10 from 0.719 to 0.875. That measures whether relevant material appeared in the first ten results, not answer accuracy.
+        </p>
+        <div className="mt-3 text-sm"><ExternalLink href="https://github.com/pgvector/pgvector#hybrid-search">pgvector hybrid-search docs</ExternalLink></div>
+      </section>    </div>
   </article>
 );
 

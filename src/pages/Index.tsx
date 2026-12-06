@@ -33,7 +33,7 @@ const Index = () => {
           </p>
 
           <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-6">
-            Outside that work, I built shared agent memory at <Link to="/projects#werkly" className="font-medium text-primary underline underline-offset-4">Werkly</Link>, contributed Apache Arrow support
+            Outside that work, I created <Link to="/projects#werkly" className="font-medium text-primary underline underline-offset-4">Werkly</Link> end to end, contributed Apache Arrow support
             through Google Summer of Code, and built a Bitcoin portfolio tracker through Summer of Bitcoin.
             I studied Electronics and Instrumentation at BITS Pilani, Goa.
           </p>
