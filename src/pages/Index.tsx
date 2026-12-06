@@ -38,15 +38,6 @@ const Index = () => {
             I studied Electronics and Instrumentation at BITS Pilani, Goa.
           </p>
 
-          <div className="mb-8 flex flex-wrap items-center justify-center gap-3">
-            <Link to="/projects#werkly" className="rounded-lg bg-primary px-4 py-2.5 font-semibold text-primary-foreground hover:brightness-90">
-              Werkly case study
-            </Link>
-            <a href="https://werkly.space/" target="_blank" rel="noopener noreferrer" className="rounded-lg border border-primary bg-card px-4 py-2.5 font-semibold text-primary hover:bg-accent">
-              Visit Werkly <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-
           {/* Links */}
           <div className="flex flex-wrap items-center justify-center gap-3">
             <a

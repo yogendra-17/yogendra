@@ -2,49 +2,49 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Warm paper and dark ink; deep green identifies actions. */
+/* High-contrast palette with a shared type scale. */
 
 @layer base {
   :root {
     /* Light minimal theme */
-    --background: 45 38% 96%;
-    --foreground: 160 25% 10%;
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
 
     --card: 0 0% 100%;
-    --card-foreground: 160 25% 10%;
+    --card-foreground: 222 47% 11%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 160 25% 10%;
+    --popover-foreground: 222 47% 11%;
 
-    --primary: 159 57% 24%;
+    --primary: 224 76% 40%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 0 0% 96%;
     --secondary-foreground: 0 0% 13%;
 
-    --muted: 146 24% 93%;
-    --muted-foreground: 158 17% 23%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 25% 27%;
 
-    --accent: 151 34% 91%;
+    --accent: 214 85% 96%;
     --accent-foreground: 0 0% 13%;
 
     --destructive: 0 62% 50%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 147 17% 78%;
-    --input: 147 17% 78%;
-    --ring: 159 57% 24%;
+    --border: 214 26% 85%;
+    --input: 214 26% 85%;
+    --ring: 224 76% 40%;
 
     --radius: 0.375rem;
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 0 0% 13%;
-    --sidebar-primary: 159 57% 24%;
+    --sidebar-primary: 224 76% 40%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 0 0% 96%;
     --sidebar-accent-foreground: 0 0% 13%;
     --sidebar-border: 0 0% 90%;
-    --sidebar-ring: 159 57% 24%;
+    --sidebar-ring: 224 76% 40%;
 
     --chart-1: 224 76% 40%;
     --chart-2: 200 70% 50%;

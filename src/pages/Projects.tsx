@@ -1,3 +1,4 @@
+import { BrandMark } from "@/components/BrandMark";
 import { useEffect } from "react";
 import { useLocation, useSearchParams } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
@@ -31,26 +32,29 @@ const Tags = ({ items }: { items: string[] }) => (
 
 const Werkly = ({ project }: { project: Project }) => (
   <article id="werkly" aria-labelledby="werkly-title" className="scroll-mt-6 overflow-hidden rounded-2xl border border-border bg-card">
-    <header className="bg-[#102c24] p-6 text-white sm:p-9">
+    <header className="border-b border-border bg-card p-6 text-foreground sm:p-9">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-widest text-emerald-200">Featured project · Creator & end-to-end engineer</p>
+        <div className="flex items-center gap-4">
+          <BrandMark name={project.name} large />
+          <div>
+          <p className="text-sm font-semibold uppercase tracking-widest text-primary">Featured project · Creator & end-to-end engineer</p>
           <h2 id="werkly-title" className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">Werkly</h2>
+          </div>
         </div>
-        <p className="text-sm font-medium text-emerald-100">{project.period}</p>
+        <p className="text-sm font-medium text-muted-foreground">{project.period}</p>
       </div>
-      <p className="mt-4 max-w-3xl text-lg leading-relaxed text-emerald-50">
+      <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted-foreground">
         I created Werkly end to end: a workspace where people delegate real work to AI employees, review the exact result before it goes out, and build shared memory as they work.
       </p>
       <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
         {project.link && (
           <a href={project.link} target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 font-semibold text-[#103c30] hover:bg-emerald-100">
+            className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 font-semibold text-primary-foreground hover:brightness-90">
             Visit Werkly <ArrowUpRight className="size-4" aria-hidden="true" />
           </a>
         )}
         <a href="https://werkly.space/#product" target="_blank" rel="noopener noreferrer"
-          className="font-medium text-white underline decoration-emerald-300 underline-offset-4">Try the interactive preview <span aria-hidden="true">↗</span></a>
+          className="font-medium text-primary underline decoration-primary/40 underline-offset-4">Try the interactive preview <span aria-hidden="true">↗</span></a>
       </div>
     </header>
 
@@ -135,14 +139,20 @@ const Werkly = ({ project }: { project: Project }) => (
           A flat list sorted by recency missed older facts. I kept the entity graph in PostgreSQL instead of adding a second database. In a synthetic 400-item evaluation without vector search, adding graph neighbours to rank fusion improved two-hop recall@10 from 0.719 to 0.875. That measures whether relevant material appeared in the first ten results, not answer accuracy.
         </p>
         <div className="mt-3 text-sm"><ExternalLink href="https://github.com/pgvector/pgvector#hybrid-search">pgvector hybrid-search docs</ExternalLink></div>
-      </section>    </div>
+      </section>
+    </div>
   </article>
 );
 
 const ProjectEntry = ({ project }: { project: Project }) => (
   <article className="flex min-w-0 flex-col rounded-xl border border-border p-5">
-    <p className="text-sm font-medium text-primary">{project.track.map((track) => domainLabels[track]).join(" / ")}</p>
-    <h3 className="mt-1 text-xl font-semibold tracking-tight">{project.name}</h3>
+    <div className="flex items-start gap-3">
+      <BrandMark name={project.name} />
+      <div className="min-w-0">
+        <p className="text-sm font-medium text-primary">{project.track.map((track) => domainLabels[track]).join(" / ")}</p>
+        <h3 className="mt-1 text-xl font-semibold tracking-tight">{project.name}</h3>
+      </div>
+    </div>
     <p className="mt-1 text-sm text-muted-foreground">{project.period}</p>
     <p className="mt-3 text-foreground">{project.description}</p>
     <ul className="mb-5 mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground">

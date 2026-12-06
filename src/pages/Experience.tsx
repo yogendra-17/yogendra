@@ -1,3 +1,4 @@
+import { BrandMark } from "@/components/BrandMark";
 import { Layout } from "@/components/Layout";
 import { experience, education, extracurricular, skills } from "@/data/profile";
 import { Badge } from "@/components/ui/badge";
@@ -35,7 +36,9 @@ const Experience = () => {
                   : "relative ml-1 border-l border-border pl-5 md:pl-7 before:absolute before:-left-[5px] before:top-2 before:size-[9px] before:rounded-full before:bg-primary before:content-['']"}
               >
               <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2 mb-4">
-                <div>
+                <div className="flex min-w-0 items-start gap-3">
+                  <BrandMark name={job.company} large={Boolean(job.details)} />
+                  <div className="min-w-0">
                   {job.details ? (
                     <>
                       <p className="mb-1 text-xs font-medium uppercase tracking-widest text-primary">Featured experience</p>
@@ -51,6 +54,7 @@ const Experience = () => {
                   <p className="text-sm text-muted-foreground">
                     {job.location}
                   </p>
+                  </div>
                 </div>
                 <span className="text-sm text-muted-foreground shrink-0">
                   {job.period}
@@ -217,7 +221,9 @@ const Experience = () => {
       {/* Education */}
       <section className="py-12 border-t border-border">
         <h2 className="font-serif text-2xl text-foreground mb-8">Education</h2>
-        <div>
+        <div className="flex items-start gap-3">
+          <BrandMark name={education.institution} />
+          <div>
           <h3 className="text-lg font-medium text-foreground">
             {education.degree}
           </h3>
@@ -227,6 +233,7 @@ const Experience = () => {
           <p className="text-sm text-muted-foreground mt-1">
             Class of {education.year}
           </p>
+          </div>
         </div>
       </section>
 

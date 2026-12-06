@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 24 24">
+  <!-- Mirrors .ui-brand-symbol in components.css: 2x2 dots, 6px cells, 2px gap, rotated -14deg. -->
+  <g fill="#4169e1" transform="rotate(-14 7 7)">
+    <circle cx="3" cy="3" r="3" />
+    <circle cx="11" cy="0" r="3" />
+    <circle cx="0" cy="11" r="3" />
+    <circle cx="11" cy="11" r="3" />
+  </g>
+</svg>
