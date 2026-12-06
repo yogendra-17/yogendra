@@ -17,7 +17,7 @@ const Index = () => {
           </div>
 
           {/* Name */}
-          <h1 className="font-serif text-4xl md:text-5xl text-foreground mb-6">
+          <h1 className="text-4xl font-semibold tracking-tight md:text-5xl text-foreground mb-6">
             {profile.name}
           </h1>
 
@@ -32,11 +32,20 @@ const Index = () => {
             a payment demo that goes from private negotiation to human approval and testnet settlement.
           </p>
 
-          <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-12">
+          <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-6">
             Outside that work, I built shared agent memory at <Link to="/projects#werkly" className="font-medium text-primary underline underline-offset-4">Werkly</Link>, contributed Apache Arrow support
             through Google Summer of Code, and built a Bitcoin portfolio tracker through Summer of Bitcoin.
             I studied Electronics and Instrumentation at BITS Pilani, Goa.
           </p>
+
+          <div className="mb-8 flex flex-wrap items-center justify-center gap-3">
+            <Link to="/projects#werkly" className="rounded-lg bg-primary px-4 py-2.5 font-semibold text-primary-foreground hover:brightness-90">
+              Werkly case study
+            </Link>
+            <a href="https://werkly.space/" target="_blank" rel="noopener noreferrer" className="rounded-lg border border-primary bg-card px-4 py-2.5 font-semibold text-primary hover:bg-accent">
+              Visit Werkly <span aria-hidden="true">↗</span>
+            </a>
+          </div>
 
           {/* Links */}
           <div className="flex flex-wrap items-center justify-center gap-3">
