@@ -5,7 +5,7 @@ export const profile = {
   email: "yogisankhala17@gmail.com",
   phone: "+91 7014759453",
   linkedin: "https://www.linkedin.com/in/yogendra-sankhla-435689164/",
-  resume: `${import.meta.env.BASE_URL}resumes/yogendra-sankhla-backend-sde-ii.pdf`,
+  resume: `${import.meta.env.BASE_URL}Yogendra.pdf`,
   github: "https://github.com/yogendra-17",
   twitter: "https://x.com/yogendra__17",
   photo: "/yogendra/images/yogendra-photo.jpg",

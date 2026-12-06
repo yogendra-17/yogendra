@@ -92,7 +92,7 @@ const Index = () => {
           <section aria-labelledby="resume-heading" className="mt-10 border-t border-border pt-6">
             <h2 id="resume-heading" className="font-serif text-xl text-foreground mb-3">Résumé</h2>
             <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:underline">
-              Backend Engineer (SDE II) · PDF
+              View résumé (PDF)
             </a>
           </section>
         </div>
