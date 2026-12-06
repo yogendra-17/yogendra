@@ -90,16 +90,10 @@ const Index = () => {
           </div>
 
           <section aria-labelledby="resume-heading" className="mt-10 border-t border-border pt-6">
-            <h2 id="resume-heading" className="font-serif text-xl text-foreground mb-3">Résumé PDFs</h2>
-            <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2">
-              {profile.resumes.map((resume) => (
-                <li key={resume.url}>
-                  <a href={resume.url} target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:underline">
-                    {resume.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <h2 id="resume-heading" className="font-serif text-xl text-foreground mb-3">Résumé</h2>
+            <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:underline">
+              Backend Engineer (SDE II) · PDF
+            </a>
           </section>
         </div>
       </section>
