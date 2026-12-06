@@ -17,22 +17,42 @@ const Experience = () => {
         <p className="text-muted-foreground max-w-2xl">
           Work on AI agents, secure backend systems, and open-source developer tools.
         </p>
+        <nav aria-label="On this page" className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          <a href="#silence-labs" className="text-primary hover:underline">Silence Labs</a>
+          <a href="#earlier-experience" className="text-primary hover:underline">Earlier experience</a>
+          <a href="#projects-by-domain" className="text-primary hover:underline">Projects</a>
+        </nav>
       </section>
 
       {/* Work Experience */}
       <section className="pb-16">
         <h2 className="font-serif text-2xl text-foreground mb-8">Work Experience</h2>
-        <div className="space-y-12">
+        <div className="space-y-9">
           {experience.map((job, index) => (
-            <article key={`${job.company}-${index}`} className="border-t border-border pt-8">
+            <div key={`${job.company}-${index}`}>
+              {index === 1 && (
+                <h3 id="earlier-experience" className="scroll-mt-24 font-serif text-xl text-foreground mb-7">Earlier experience</h3>
+              )}
+              <article
+                id={job.details ? "silence-labs" : undefined}
+                className={job.details
+                  ? "scroll-mt-24 rounded-xl border border-border bg-card p-5 md:p-8"
+                  : "relative ml-1 border-l border-border pl-5 md:pl-7 before:absolute before:-left-[5px] before:top-2 before:size-[9px] before:rounded-full before:bg-primary before:content-['']"}
+              >
               <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2 mb-4">
                 <div>
-                  <h3 className="text-lg font-medium text-foreground">
-                    {job.role}
-                  </h3>
-                  <p className="text-primary">
-                    {job.company}
-                  </p>
+                  {job.details ? (
+                    <>
+                      <p className="mb-1 text-xs font-medium uppercase tracking-widest text-primary">Featured experience</p>
+                      <h3 className="font-serif text-2xl text-foreground md:text-3xl">{job.company}</h3>
+                      <p className="text-sm font-medium text-foreground">{job.role}</p>
+                    </>
+                  ) : (
+                    <>
+                      <h3 className="text-base font-medium text-foreground">{job.role}</h3>
+                      <p className="text-sm text-primary">{job.company}</p>
+                    </>
+                  )}
                   <p className="text-sm text-muted-foreground">
                     {job.location}
                   </p>
@@ -42,17 +62,31 @@ const Experience = () => {
                 </span>
               </div>
 
-              <ul className="space-y-2">
-                {job.highlights.map((highlight, i) => (
-                  <li
-                    key={i}
-                    className="text-muted-foreground flex items-start gap-2"
-                  >
-                    <span className="text-muted-foreground/50 shrink-0">—</span>
-                    <span>{highlight}</span>
-                  </li>
-                ))}
-              </ul>
+              {job.details ? (
+                <div className="grid gap-x-8 gap-y-6 border-t border-border pt-6 md:grid-cols-2">
+                  {job.details.map((area) => (
+                    <section key={area.title} className="min-w-0 space-y-2">
+                      <h4 className="font-medium text-foreground">{area.title}</h4>
+                      <p className="text-sm text-muted-foreground">{area.summary}</p>
+                      <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground">
+                        {area.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+                      </ul>
+                    </section>
+                  ))}
+                </div>
+              ) : (
+                <ul className="space-y-2">
+                  {job.highlights.map((highlight, i) => (
+                    <li
+                      key={i}
+                      className="text-sm leading-relaxed text-muted-foreground flex items-start gap-2"
+                    >
+                      <span className="text-muted-foreground/50 shrink-0">—</span>
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
 
               {/* Show certificates if available */}
               {job.certificates && job.certificates.length > 0 && (
@@ -89,9 +123,9 @@ const Experience = () => {
 
               {/* Show production links if available */}
               {job.productionLinks && job.productionLinks.length > 0 && (
-                <div className="mt-4 space-y-2">
-                  <h4 className="text-sm font-medium text-foreground">Selected work:</h4>
-                  <div className="grid gap-2">
+                <div className={job.details ? "mt-6 space-y-2 border-t border-border pt-5" : "mt-4 space-y-2"}>
+                  <h4 className="text-sm font-medium text-foreground">Selected work</h4>
+                  <div className={job.details ? "grid gap-2 sm:grid-cols-2" : "grid gap-2"}>
                     {job.productionLinks.map((link, i) => (
                       <a
                         key={i}
@@ -117,13 +151,14 @@ const Experience = () => {
                   </div>
                 </div>
               )}
-            </article>
+              </article>
+            </div>
           ))}
         </div>
       </section>
 
       {/* Projects by Track */}
-      <section className="py-12 border-t border-border">
+      <section id="projects-by-domain" className="scroll-mt-24 py-12 border-t border-border">
         <h2 className="font-serif text-2xl text-foreground mb-8">Projects by Domain</h2>
 
         <Tabs defaultValue="all" className="w-full">

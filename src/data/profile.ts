@@ -25,8 +25,43 @@ export const experience = [
       "Implemented authenticated HTTP and WebSocket APIs for distributed key generation and threshold signing. Deployed three-party multiparty computation (MPC) signing on AWS Nitro Enclaves with Terraform and AWS KMS.",
       "Integrated MPC signing and session-key permissions into the Eliza agent framework. Built account-abstraction integration kits for Biconomy, Stackup, and Alchemy, and worked on the Silent Shard MetaMask Snap.",
     ],
+    details: [
+      {
+        "title": "AI agents and privacy protocols",
+        "summary": "Built infrastructure for agents at different organizations to work together without sending each other their raw data.",
+        "bullets": [
+          "Co-designed AP3 as an extension to the Agent2Agent (A2A) protocol. Built its Python SDK and Starlette middleware, including extension negotiation and enforcement on JSON-RPC requests.",
+          "Built initiator and receiver agents with Google ADK, Gemini, and OpenAI. Persisted agent identities so the agents could resume work across runs.",
+          "Demonstrated private set intersection for screening shared matches and secure dot products for joint computation. The raw inputs stayed with the parties that owned them."
+        ]
+      },
+      {
+        "title": "Agent payments and human approval",
+        "summary": "Built a testnet demo that takes an agent-initiated purchase from negotiation through settlement.",
+        "bullets": [
+          "Used AP3 for private catalog negotiation, Google's Agent Payments Protocol (AP2) for human approval with WebAuthn passkeys, and x402 to verify and settle payment.",
+          "Connected the services with Docker Compose and tested the full flow on Base Sepolia. Included signed receipts so the demo could show what the user approved and what settled."
+        ]
+      },
+      {
+        "title": "Secure backend infrastructure",
+        "summary": "Built and tested distributed signing systems that don't require one device or service to hold the complete signing key.",
+        "bullets": [
+          "Implemented authenticated HTTP and WebSocket APIs for distributed key generation and threshold signing in a multiparty computation (MPC) backend.",
+          "Deployed a three-party signing stack on AWS Nitro Enclaves using Terraform and AWS KMS. In a benchmark with 100 concurrent signing sessions, measured 138 ms median and 240 ms p99 latency."
+        ]
+      },
+      {
+        "title": "Developer SDKs and wallet integrations",
+        "summary": "Made signing and approval flows usable from banking, digital-asset custody, and agent applications.",
+        "bullets": [
+          "Built TypeScript integration kits for the Biconomy, Stackup, and Alchemy account-abstraction SDKs, and React and Svelte demos that exercised key generation, signing, and permission settings.",
+          "Integrated session-key management and MPC-backed permissions into Eliza so agents could act within defined limits. Worked on the Silent Shard MetaMask Snap, which uses browser and mobile key shares for transaction approval."
+        ]
+      }
+    ],
     certificates: [],
-    skills: ["TypeScript", "JavaScript", "Rust", "Go", "React", "React Native", "Flask", "Python", "LangChain", "MPC", "A2A", "AP3"],
+    skills: ["Python", "TypeScript", "Starlette", "Google ADK", "A2A", "MPC", "AWS Nitro Enclaves", "Terraform", "Docker"],
     productionLinks: [
       {
         name: "AP3 Protocol",
