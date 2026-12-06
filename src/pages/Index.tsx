@@ -29,7 +29,7 @@ const Index = () => {
           <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-6">
             At Silence Labs, I helped build AP3 so agents at different organizations could work together
             without sharing private data. I also worked on threshold signing infrastructure and built
-            a payment demo that goes from private negotiation to human approval and testnet settlement.
+            an agent-to-agent payment workflow covering private negotiation, human approval, and testnet settlement.
           </p>
 
           <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-6">

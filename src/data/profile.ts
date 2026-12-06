@@ -21,7 +21,7 @@ export const experience = [
     highlights: [
       "Co-designed AP3, a privacy-preserving extension to Agent2Agent (A2A). Built the Python SDK and Starlette middleware so agents at different organizations could collaborate without sharing raw inputs.",
       "Built Google ADK workflows with Gemini and OpenAI, including a private set intersection demo for cross-organization screening.",
-      "Built an end-to-end agent commerce demo: private catalog negotiation, human approval with WebAuthn, and x402 settlement on testnet.",
+      "Built an end-to-end agent-to-agent payment workflow for private catalog negotiation, WebAuthn approval, and x402 settlement on testnet.",
       "Implemented authenticated HTTP and WebSocket APIs for distributed key generation and threshold signing. Deployed three-party multiparty computation (MPC) signing on AWS Nitro Enclaves with Terraform and AWS KMS.",
       "Integrated MPC signing and session-key permissions into the Eliza agent framework. Built account-abstraction integration kits for Biconomy, Stackup, and Alchemy, and worked on the Silent Shard MetaMask Snap.",
     ],
@@ -37,10 +37,10 @@ export const experience = [
       },
       {
         "title": "Agent payments and human approval",
-        "summary": "Built a testnet demo that takes an agent-initiated purchase from negotiation through settlement.",
+        "summary": "Built an end-to-end payment workflow for agent-initiated purchases, from private negotiation through settlement on testnet.",
         "bullets": [
           "Used AP3 for private catalog negotiation, Google's Agent Payments Protocol (AP2) for human approval with WebAuthn passkeys, and x402 to verify and settle payment.",
-          "Connected the services with Docker Compose and tested the full flow on Base Sepolia. Included signed receipts so the demo could show what the user approved and what settled."
+          "Connected the services with Docker Compose and tested the full flow on Base Sepolia. Added signed receipts to record what the user approved and what settled."
         ]
       },
       {
