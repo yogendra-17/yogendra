@@ -1,32 +1,27 @@
 import { Layout } from "@/components/Layout";
-import { experience, education, projects, extracurricular, skills, npmPackages } from "@/data/profile";
-import { TrackSection } from "@/components/TrackSection";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { experience, education, extracurricular, skills } from "@/data/profile";
 import { Badge } from "@/components/ui/badge";
 import { ExternalLink, Package } from "lucide-react";
 
 const Experience = () => {
-  const tracks = ["distributed-systems", "security-crypto", "fullstack", "systems-programming", "ai-agents"] as const;
-
   return (
     <Layout>
-      <section className="py-16">
-        <h1 className="font-serif text-3xl md:text-4xl text-foreground mb-4">
-          Experience & Projects
+      <section className="pb-8 pt-10 md:pt-14">
+        <h1 className="text-4xl font-semibold tracking-tight text-foreground mb-3">
+          Experience
         </h1>
         <p className="text-muted-foreground max-w-2xl">
-          Work on AI agents, secure backend systems, and open-source developer tools.
+          My work in AI agents, backend infrastructure, cryptography, and open source.
         </p>
         <nav aria-label="On this page" className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
           <a href="#silence-labs" className="text-primary hover:underline">Silence Labs</a>
-          <a href="#earlier-experience" className="text-primary hover:underline">Earlier experience</a>
-          <a href="#projects-by-domain" className="text-primary hover:underline">Projects</a>
+          <a href="#earlier-experience" className="text-primary hover:underline">Other roles & open source</a>
         </nav>
       </section>
 
       {/* Work Experience */}
       <section className="pb-16">
-        <h2 className="font-serif text-2xl text-foreground mb-8">Work Experience</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-foreground mb-5">Work Experience</h2>
         <div className="space-y-9">
           {experience.map((job, index) => (
             <div key={`${job.company}-${index}`}>
@@ -66,9 +61,9 @@ const Experience = () => {
                 <div className="grid gap-x-8 gap-y-6 border-t border-border pt-6 md:grid-cols-2">
                   {job.details.map((area) => (
                     <section key={area.title} className="min-w-0 space-y-2">
-                      <h4 className="font-medium text-foreground">{area.title}</h4>
-                      <p className="text-sm text-muted-foreground">{area.summary}</p>
-                      <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground">
+                      <h4 className="text-lg font-semibold text-foreground">{area.title}</h4>
+                      <p className="leading-relaxed text-muted-foreground">{area.summary}</p>
+                      <ul className="list-disc space-y-2 pl-5 leading-relaxed text-foreground">
                         {area.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
                       </ul>
                     </section>
@@ -153,73 +148,6 @@ const Experience = () => {
               )}
               </article>
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Projects by Track */}
-      <section id="projects-by-domain" className="scroll-mt-24 py-12 border-t border-border">
-        <h2 className="font-serif text-2xl text-foreground mb-8">Projects by Domain</h2>
-
-        <Tabs defaultValue="all" className="w-full">
-          <TabsList className="w-full justify-start flex-wrap h-auto gap-2 bg-transparent mb-8">
-            <TabsTrigger value="all" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-              All Projects
-            </TabsTrigger>
-            <TabsTrigger value="distributed-systems" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-              Distributed Systems
-            </TabsTrigger>
-            <TabsTrigger value="security-crypto" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-              Security & Crypto
-            </TabsTrigger>
-            <TabsTrigger value="ai-agents" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-              AI & Agents
-            </TabsTrigger>
-            <TabsTrigger value="fullstack" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-              Full-stack
-            </TabsTrigger>
-            <TabsTrigger value="systems-programming" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-              Systems Programming
-            </TabsTrigger>
-          </TabsList>
-
-          <TabsContent value="all" className="mt-0">
-            {tracks.map((track) => (
-              <TrackSection key={track} track={track} projects={projects} />
-            ))}
-          </TabsContent>
-
-          {tracks.map((track) => (
-            <TabsContent key={track} value={track} className="mt-0">
-              <TrackSection track={track} projects={projects} />
-            </TabsContent>
-          ))}
-        </Tabs>
-      </section>
-
-      {/* NPM Packages */}
-      <section className="py-12 border-t border-border">
-        <h2 className="font-serif text-2xl text-foreground mb-8">Published Packages</h2>
-        <div className="grid gap-4">
-          {npmPackages.map((pkg) => (
-            <a
-              key={pkg.name}
-              href={pkg.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-start gap-4 p-4 rounded-lg border border-border hover:border-primary/50 hover:bg-accent/50 transition-all"
-            >
-              <Package className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-              <div className="flex-1 min-w-0">
-                <h3 className="font-medium text-foreground group-hover:text-primary transition-colors">
-                  {pkg.name}
-                </h3>
-                <p className="text-sm text-muted-foreground mt-1">
-                  {pkg.description}
-                </p>
-              </div>
-              <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary shrink-0 mt-1" />
-            </a>
           ))}
         </div>
       </section>

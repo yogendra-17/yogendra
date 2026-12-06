@@ -248,14 +248,15 @@ export interface Project {
 export const projects: Project[] = [
   {
     name: "Werkly",
-    description: "A shared workspace for people and AI agents",
+    description: "A shared workspace where people and AI agents collaborate in channels and can pick up where earlier conversations left off.",
     period: "Apr 2026 - Oct 2026",
     tech: ["PostgreSQL", "pgvector", "Oracle Cloud"],
     highlights: [
-      "Built backend infrastructure for channel-based collaboration and shared agent memory.",
-      "Implemented hybrid retrieval across keywords, vectors, and entity relationships using PostgreSQL and pgvector.",
-      "Provisioned and maintained the backend on Oracle Cloud VMs.",
+      "Built backend support for channel-based collaboration and shared organizational memory.",
+      "Combined full-text search for exact terms, vector search for similar meaning, and entity relationships for connected context.",
+      "Used PostgreSQL and pgvector to support retrieval alongside application data. Provisioned and maintained the backend on Oracle Cloud VMs.",
     ],
+    link: "https://werkly.space/",
     track: ["ai-agents", "fullstack"],
   },
   {
